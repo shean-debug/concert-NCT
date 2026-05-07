@@ -1,0 +1,548 @@
+/* style.css - NCT DREAM TICKET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #f4f2f0;
+  color: #2d2a26;
+  line-height: 1.5;
+}
+
+/* Navbar */
+.navbar {
+  background: #ffffffea;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #e5e0db;
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.3px;
+  background: linear-gradient(135deg, #5f4b3a, #b47c5e);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.logo i {
+  color: #b47c5e;
+  margin-right: 6px;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-item {
+  cursor: pointer;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  transition: 0.2s;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-item:hover, .nav-item.active {
+  border-bottom-color: #b47c5e;
+  color: #b47c5e;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Pages */
+.page {
+  display: none;
+  max-width: 1280px;
+  margin: 2rem auto;
+  padding: 0 2rem 3rem;
+  animation: fade 0.3s ease;
+}
+
+.active-page {
+  display: block;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(12px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(120deg, #f9f3ec, #fff3e9);
+  border-radius: 2rem;
+  padding: 3rem 2rem;
+  margin-bottom: 3rem;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+}
+.hero-text h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+.hero-text h1 span {
+  color: #b5764a;
+}
+.hero-text p {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+  color: #5e5a56;
+}
+.btn-primary {
+  background: #2d2a26;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 0.5rem;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.btn-primary:hover {
+  background: #b5764a;
+  transform: scale(1.02);
+}
+
+/* Section */
+.section-title {
+  margin: 2.5rem 0 1.5rem 0;
+  border-left: 5px solid #b5764a;
+  padding-left: 1rem;
+}
+.section-title h2 {
+  font-weight: 600;
+}
+
+/* Cards (jadwal, konser) */
+.cards-container, .schedule-list, .album-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.concert-card, .schedule-item, .album-card {
+  background: white;
+  border-radius: 1.25rem;
+  padding: 1.2rem;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+  transition: 0.2s;
+  border: 1px solid #ede6df;
+}
+.concert-card:hover, .schedule-item:hover {
+  transform: translateY(-4px);
+  border-color: #e2cfbf;
+}
+.badge {
+  background: #e9dfd7;
+  padding: 4px 10px;
+  border-radius: 30px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+.past-badge {
+  background: #ddd8d2;
+  color: #5a4e44;
+}
+
+/* Past Tour slider */
+.past-tour-slider {
+  display: flex;
+  overflow-x: auto;
+  gap: 1.2rem;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+}
+.past-card {
+  min-width: 260px;
+  background: #fffcf9;
+  border-radius: 1.2rem;
+  padding: 1rem;
+  border: 1px solid #f0e4da;
+  text-align: center;
+}
+.past-card img, .past-card video {
+  width: 100%;
+  border-radius: 1rem;
+  max-height: 150px;
+  object-fit: cover;
+  background: #eaded2;
+}
+
+/* =========================
+   MODERN KPOP STADIUM MAP
+========================= */
+
+.seat-subtitle{
+  margin-top: 0.5rem;
+  color: #8d8177;
+  font-size: 0.95rem;
+}
+
+.stage-wrapper{
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.stage-light{
+  width: 300px;
+  height: 80px;
+  margin: auto;
+  background: radial-gradient(
+    rgba(255,200,140,0.35),
+    transparent 70%
+  );
+  filter: blur(20px);
+}
+
+.stage-info{
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(
+    135deg,
+    #2d2a26,
+    #5f4b3a
+  );
+  color: white;
+  display: inline-block;
+  padding: 1rem 3.5rem;
+  border-radius: 50px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* curved stadium */
+
+.seat-grid{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2rem;
+}
+
+.seat-row{
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* curve effect */
+
+.seat-row:nth-child(1){ transform: scale(0.72); }
+.seat-row:nth-child(2){ transform: scale(0.78); }
+.seat-row:nth-child(3){ transform: scale(0.84); }
+.seat-row:nth-child(4){ transform: scale(0.90); }
+.seat-row:nth-child(5){ transform: scale(0.96); }
+.seat-row:nth-child(6){ transform: scale(1); }
+.seat-row:nth-child(7){ transform: scale(1.04); }
+
+.aisle{
+  width: 30px;
+}
+
+/* seats */
+
+.seat{
+  width: 38px;
+  height: 38px;
+  border-radius: 14px 14px 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.18s ease;
+}
+
+/* glossy effect */
+
+.seat::before{
+  content:"";
+  position:absolute;
+  top:4px;
+  left:6px;
+  width:60%;
+  height:25%;
+  border-radius:20px;
+  background:rgba(255,255,255,0.25);
+}
+
+.seat:hover:not(.taken){
+  transform: translateY(-4px) scale(1.06);
+}
+
+/* regular */
+
+.seat{
+  background: linear-gradient(
+    145deg,
+    #7d5fff,
+    #5f4ae6
+  );
+  box-shadow: 0 5px 14px rgba(125,95,255,0.25);
+}
+
+/* cat1 */
+
+.seat.cat1{
+  background: linear-gradient(
+    145deg,
+    #ff8fab,
+    #ff5d8f
+  );
+  box-shadow: 0 5px 14px rgba(255,93,143,0.25);
+}
+
+/* vip */
+
+.seat.vip{
+  background: linear-gradient(
+    145deg,
+    #ffd56f,
+    #f5b942
+  );
+  color: #2d2a26;
+  box-shadow: 0 5px 14px rgba(255,213,111,0.3);
+}
+
+/* taken */
+
+.seat.taken{
+  background:#c9c9c9;
+  cursor:not-allowed;
+  opacity:0.55;
+  box-shadow:none;
+}
+
+/* selected */
+
+.seat.selected{
+  background: linear-gradient(
+    145deg,
+    #2ecc71,
+    #27ae60
+  );
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 3px rgba(46,204,113,0.25),
+    0 8px 20px rgba(39,174,96,0.35);
+}
+
+/* legends */
+
+.seat-legend{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:1.5rem;
+  margin-top:2rem;
+}
+
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#6e6258;
+  font-size:0.92rem;
+}
+
+.legend-color{
+  width:18px;
+  height:18px;
+  border-radius:6px;
+}
+
+.legend-color.regular{
+  background:#6c5ce7;
+}
+
+.legend-color.cat1{
+  background:#ff5d8f;
+}
+
+.legend-color.vip{
+  background:#f5b942;
+}
+
+.legend-color.taken{
+  background:#c9c9c9;
+}
+
+@media(max-width:768px){
+
+  .seat{
+    width:30px;
+    height:30px;
+    font-size:0.58rem;
+  }
+
+  .seat-row{
+    gap:5px;
+  }
+
+  .aisle{
+    width:12px;
+  }
+
+}
+/* ===== curved row scaling ===== */
+
+.seat-row:nth-child(1){
+  transform: scale(0.72);
+}
+
+.seat-row:nth-child(2){
+  transform: scale(0.80);
+}
+
+.seat-row:nth-child(3){
+  transform: scale(0.88);
+}
+
+.seat-row:nth-child(4){
+  transform: scale(0.94);
+}
+
+.seat-row:nth-child(5){
+  transform: scale(1);
+}
+
+.seat-row:nth-child(6){
+  transform: scale(1.05);
+}
+
+.seat-row:nth-child(7){
+  transform: scale(1.1);
+}
+
+/* aisle */
+
+.aisle{
+  width: 26px;
+}
+
+/* CAT1 special color */
+
+.seat.cat1{
+
+  background: linear-gradient(
+    145deg,
+    #ff8fab,
+    #ff5d8f
+  );
+
+  box-shadow:
+    0 4px 14px rgba(255,93,143,0.28);
+}
+
+/* Schedule filters */
+.schedule-filter {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid #cfc6be;
+  padding: 6px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.filter-btn.active {
+  background: #2d2a26;
+  border-color: #2d2a26;
+  color: white;
+}
+
+/* Checkout */
+.checkout-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.order-summary-card, .payment-methods {
+  flex: 1;
+  background: white;
+  border-radius: 1.5rem;
+  padding: 1.8rem;
+  border: 1px solid #ede0d5;
+}
+.payment-option {
+  margin: 1rem 0;
+}
+.email-field input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 30px;
+  border: 1px solid #ddd2c8;
+  margin: 0.8rem 0;
+}
+#payment-status {
+  margin-top: 1rem;
+  font-weight: 500;
+}
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: #9d9288;
+  font-size: 0.8rem;
+  border-top: 1px solid #e7dfd9;
+}
+
+@media (max-width: 800px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: white;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    gap: 1rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+  .nav-menu.active-mobile {
+    display: flex;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .seat-grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: 4px;
+  }
+}

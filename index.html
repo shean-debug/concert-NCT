@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>NCT DREAM - THE DREAM SHOW : World Tour Ticket</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome & Google Font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- NAVIGATION (multi-page via JS tabs) -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fab fa-fort-awesome"></i> NCT DREAM • TICKET
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item" data-page="home">Beranda</li>
+        <li class="nav-item" data-page="schedule">Jadwal & Tur</li>
+        <li class="nav-item" data-page="seat">Pilih Kursi</li>
+        <li class="nav-item" data-page="discography">Diskografi</li>
+        <li class="nav-item" data-page="checkout">Checkout / Pesanan</li>
+      </ul>
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <!-- PAGE CONTAINER -->
+  <main id="app">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active-page">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>THE DREAM SHOW 3 : <span>WORLD TOUR</span></h1>
+          <p>Rasakan pengalaman konser NCT DREAM yang spektakuler. Tiket resmi & sistem pemesanan terintegrasi.</p>
+          <button class="btn-primary cta-ticket" data-page="seat">PESAN TIKET SEKARANG →</button>
+        </div>
+      </div>
+
+      <!-- upcoming / ongoing concerts (specific) -->
+      <div class="section-title">
+        <h2><i class="fas fa-calendar-alt"></i> Konser Mendatang & Sedang Berlangsung</h2>
+      </div>
+      <div class="cards-container" id="upcoming-concerts">
+        <!-- JS dynamic -->
+      </div>
+
+      <!-- world tour sebelumnya + dokumentasi (foto/video) -->
+      <div class="section-title">
+        <h2><i class="fas fa-globe-asia"></i> World Tour Sebelumnya & Dokumentasi</h2>
+      </div>
+      <div class="past-tour-slider" id="past-tour-slider">
+        <!-- js injected -->
+      </div>
+    </div>
+
+    <!-- SCHEDULE PAGE (jadwal detail + lokasi) -->
+    <div id="schedule-page" class="page">
+      <div class="section-title">
+        <h2><i class="fas fa-map-marker-alt"></i> Jadwal World Tour Lengkap</h2>
+      </div>
+      <div class="schedule-filter">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="upcoming">Akan Datang</button>
+        <button class="filter-btn" data-filter="past">Sudah Berlalu</button>
+      </div>
+      <div id="schedule-list" class="schedule-list"></div>
+    </div>
+
+   <!-- SEAT LAYOUT -->
+    <div id="seat-page" class="page">
+    <div class="section-title">
+    <h2>
+      <i class="fas fa-chair"></i>Pilih Kursi Konser
+    </h2>
+    <p class="seat-subtitle">Select your best view for NCT DREAM WORLD TOUR</p>
+  </div>
+
+    <div class="seat-map-container">
+    <div class="stage-wrapper">
+      <div class="stage-light"></div>
+      <div class="stage-info">🎤 MAIN STAGE 🎤
+      </div>
+    </div>
+    <div class="seat-grid" id="seat-grid"></div>
+    <div class="seat-legend">
+
+      <div class="legend-item">
+        <div class="legend-color regular"></div>
+        <span>Regular</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-color cat1"></div>
+        <span>CAT 1</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-color vip"></div>
+        <span>VIP</span>
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-color taken"></div>
+        <span>Taken</span>
+      </div>
+
+    </div>
+
+    <div class="selected-seat-info">
+      Kursi terpilih:
+      <span id="selected-seats-display">Belum ada</span>
+    </div>
+
+    <button id="proceed-to-checkout-seat" class="btn-primary">
+      Lanjut ke Pembayaran →
+    </button>
+
+  </div>
+</div>
+
+    <!-- DISCOGRAPHY + LAGU -->
+    <div id="discography-page" class="page">
+      <div class="section-title">
+        <h2><i class="fas fa-music"></i> Diskografi & Daftar Lagu NCT DREAM</h2>
+      </div>
+      <div id="album-list" class="album-list"></div>
+    </div>
+
+    <!-- CHECKOUT PAGE (receipt, payment e-wallet/bank, email) -->
+    <div id="checkout-page" class="page">
+      <div class="section-title">
+        <h2><i class="fas fa-receipt"></i> Ringkasan Pesanan & Pembayaran</h2>
+      </div>
+      <div class="checkout-container">
+        <div class="order-summary-card">
+          <h3>Detail Tiket</h3>
+          <p><strong>Konser:</strong> NCT DREAM - THE DREAM SHOW 3</p>
+          <p><strong>Lokasi:</strong> <span id="checkout-location">Belum dipilih</span></p>
+          <p><strong>Tanggal:</strong> <span id="checkout-date">-</span></p>
+          <p><strong>Kursi terpilih:</strong> <span id="checkout-seats">-</span></p>
+          <p><strong>Jumlah tiket:</strong> <span id="checkout-qty">0</span></p>
+          <p><strong>Total harga:</strong> <span id="checkout-total">Rp 0</span></p>
+        </div>
+        <div class="payment-methods">
+          <h3>Metode Pembayaran</h3>
+          <div class="payment-option">
+            <input type="radio" name="payment" id="ewallet" value="e-wallet" checked> 
+            <label for="ewallet"><i class="fab fa-digital-ocean"></i> E-Wallet (OVO, Gopay, Dana)</label>
+          </div>
+          <div class="payment-option">
+            <input type="radio" name="payment" id="bank" value="bank"> 
+            <label for="bank"><i class="fas fa-university"></i> Bank Transfer (BCA/Mandiri/BNI)</label>
+          </div>
+          <div class="email-field">
+            <label>Email untuk mengirim tiket & receipt:</label>
+            <input type="email" id="customer-email" placeholder="contoh@email.com" required>
+          </div>
+          <button id="confirm-payment-btn" class="btn-primary">Konfirmasi & Bayar Sekarang</button>
+          <div id="payment-status"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 NCT DREAM Official Ticket Site | Fan Project for School Assignment</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
